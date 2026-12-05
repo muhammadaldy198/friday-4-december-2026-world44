@@ -435,8 +435,12 @@ def draw_map(draw, x, y, w, h):
               font=font("cond_b", 15), fill=NAVY)
     draw.text((x + w - 12 - draw.textlength("6 continents", font=font("cond_b", 13)),
                y + 9), "6 continents", font=font("cond_b", 13), fill=TEAL)
-    offsets = {2: (-12, -9), 11: (12, 9), 7: (11, -9), 9: (-11, 9),
-               6: (8, -8), 15: (-7, 9)}
+    # Pixel nudges spread clustered pins so none hides another: 16/8/3 fan
+    # across Europe-Adriatic-Tunisia, 7/9 split NE/SE on the US east coast,
+    # 2 sits on the East Asia coast clear of 11 in Korea, and 15 moves onto
+    # the Arabian peninsula clear of 6 at Hormuz. Unlisted pins are exact.
+    offsets = {2: (18, -12), 3: (-5, 9), 6: (6, -11), 7: (8, -11),
+               8: (7, 1), 9: (-2, 6), 15: (10, 9), 16: (-3, -7)}
     for item in LEADS + CARDS:
         num, _p, _l, _h, _b, _i, accent, (lon, lat) = item
         px, py = proj(lon, lat)
